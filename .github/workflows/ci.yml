@@ -1,0 +1,22 @@
+name: CI Docker Compose
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Recuperer le code
+        uses: actions/checkout@v4
+
+      - name: Creer le fichier env
+        run: cp .env.example .env
+
+      - name: Valider compose.yaml
+        run: docker compose config
+
+      - name: Construire les images
+        run: docker compose build
